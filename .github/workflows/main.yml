@@ -1,0 +1,43 @@
+name: Pipeline CI/CD - Sistema Distribuido
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  # ESTÁGIO 1: Build (Verifica se o código Go compila)
+  build:
+    name: Estágio de Compilação
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configurar Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.21'
+      - name: Build do Load Balancer
+        run: go build -v main.go
+
+  # ESTÁGIO 2: Test (Simula a verificação de qualidade)
+  test:
+    name: Estágio de Testes
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rodar Testes
+        run: echo "Executando testes unitários e verificando portas..." && sleep 5
+
+  # ESTÁGIO 3: Deploy (Simula a entrega no ecossistema)
+  deploy:
+    name: Estágio de Deploy
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Simular Deploy na AWS/Docker
+        run: |
+          echo "Publicando imagem no Docker Hub..."
+          echo "Atualizando instâncias node1 e node2..."
+          echo "Deploy finalizado com sucesso!"
