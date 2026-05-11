@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  # O Controlador de Carga
+  loadbalancer:
+    build: .
+    ports:
+      - "80:80"
+    depends_on:
+      - node1
+      - node2
+
+  # Máquina Nó 1
+  node1:
+    image: nginxdemos/hello
+    expose:
+      - "80"
+
+  # Máquina Nó 2
+  node2:
+    image: nginxdemos/hello
+    expose:
+      - "80"
